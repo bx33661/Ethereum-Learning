@@ -68,6 +68,12 @@
 						"type": "uint256"
 					},
 					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "tokenOut",
+						"type": "address"
+					},
+					{
 						"indexed": false,
 						"internalType": "uint256",
 						"name": "amountOut",
@@ -117,7 +123,7 @@
 				"outputs": [
 					{
 						"internalType": "uint256",
-						"name": "",
+						"name": "amountOut",
 						"type": "uint256"
 					}
 				],
@@ -156,6 +162,16 @@
 						"internalType": "uint256",
 						"name": "amountAIn",
 						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "minOut",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "deadline",
+						"type": "uint256"
 					}
 				],
 				"name": "swapAforB",
@@ -174,6 +190,16 @@
 					{
 						"internalType": "uint256",
 						"name": "amountBIn",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "minOut",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "deadline",
 						"type": "uint256"
 					}
 				],
@@ -217,18 +243,54 @@
 		],
 		"devdoc": {
 			"kind": "dev",
-			"methods": {},
+			"methods": {
+				"addLiquidity(uint256,uint256)": {
+					"details": "User must approve this contract for both tokens beforehand."
+				},
+				"getAmountOut(uint256,uint256,uint256)": {
+					"details": "Constant-product AMM with 0.3% fee."
+				},
+				"swapAforB(uint256,uint256,uint256)": {
+					"params": {
+						"amountAIn": "input amount of TokenA",
+						"deadline": "latest timestamp this swap is valid (anti-delay)",
+						"minOut": "minimum acceptable output of TokenB (slippage protection)"
+					}
+				},
+				"swapBforA(uint256,uint256,uint256)": {
+					"params": {
+						"amountBIn": "input amount of TokenB",
+						"deadline": "latest timestamp this swap is valid (anti-delay)",
+						"minOut": "minimum acceptable output of TokenA (slippage protection)"
+					}
+				}
+			},
+			"title": "SimpleDex_bx (Advanced)",
 			"version": 1
 		},
 		"userdoc": {
 			"kind": "user",
-			"methods": {},
+			"methods": {
+				"addLiquidity(uint256,uint256)": {
+					"notice": "Add liquidity to the pool by depositing both tokens."
+				},
+				"getAmountOut(uint256,uint256,uint256)": {
+					"notice": "Quote how many tokens you get out for a given input."
+				},
+				"swapAforB(uint256,uint256,uint256)": {
+					"notice": "Swap TokenA for TokenB with slippage protection and deadline."
+				},
+				"swapBforA(uint256,uint256,uint256)": {
+					"notice": "Swap TokenB for TokenA with slippage protection and deadline."
+				}
+			},
+			"notice": "A minimal constant-product AMM DEX with:         - addLiquidity         - getAmountOut (x*y=k with 0.3% fee)         - swap with slippage protection (minOut)         - swap with deadline (anti-delay / basic MEV protection)",
 			"version": 1
 		}
 	},
 	"settings": {
 		"compilationTarget": {
-			"contracts/dex_de.sol": "SimpleDex_bx"
+			"contracts/dex_advanced_bx.sol": "SimpleDex_bx"
 		},
 		"evmVersion": "prague",
 		"libraries": {},
@@ -250,12 +312,12 @@
 				"dweb:/ipfs/QmeCfPykghhMc81VJTrHTC7sF6CRvaA1FXVq2pJhwYp1dV"
 			]
 		},
-		"contracts/dex_de.sol": {
-			"keccak256": "0x1d0a5707a74d7cdb21e58f76a76308937372632c6e4a3952b4c87bc6b767fe61",
+		"contracts/dex_advanced_bx.sol": {
+			"keccak256": "0x34fdab1672889e11cefce0d8c32158d7545972c9d0bb9ca8cd2a8546f15fc72b",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://16f105aa0848f851fce8d688397c1431672afa8297e2093de75b2e91322f335e",
-				"dweb:/ipfs/QmRmE2LzrQkemgM3VCL5n6qZQKDs5wFJQpZspagiwthY8D"
+				"bzz-raw://ea33db8901a723f953fdf752dcbbccd9814510aa192a6f91443332a04b4026ec",
+				"dweb:/ipfs/QmYt5cc7ap9ao5swMuegAmEVoc14DRvU4ywtnRH2mdtAEF"
 			]
 		}
 	},
